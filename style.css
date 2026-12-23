@@ -1,0 +1,143 @@
+html {
+  height: 100%;
+  background: 50% 50% no-repeat
+    url('data:image/svg+xml,<svg viewBox="-20 -5 60 40" width="140" xmlns="http://www.w3.org/2000/svg" opacity="0.2"><path d="M1 8l11-7 11 7v8l-11 7-11-7zm0 0l11 8 11-8m0 8L12 8 1 16M12 1v7m0 8v7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><text x="-12" y="32" font-size="5" font-family="monospace" fill="currentColor">Built on CodePen</text></svg>');
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fafafa;
+  color: #333333;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+
+section {
+  scroll-margin-top: 70px;
+  padding: 64px 0;
+}
+
+
+.hero-section {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+/* 放背景圖的圖層 */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+    url("https://github.com/woo0701/image/blob/main/TREE.jpg?raw=true");
+  background-size: cover;
+  background-position: center 25%;
+  transform: scale(var(--bg-scale, 1)); /* 讀取 JS 算出的放大倍率 */
+  z-index: 0;
+}
+
+/* 確保文字壓在背景圖上 */
+.hero-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.section-title::before,
+.section-title::after {
+  content: "";
+  flex: 1;
+  max-width: 100px;
+  height: 1px;
+  background-color: #cccccc;
+  margin: 0 18px;
+}
+
+.img-placeholder-video {
+  aspect-ratio: 16 / 9;
+}
+
+/*自動填滿、防變形*/
+.album-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.album-img-video {
+  aspect-ratio: 16 / 9;
+}
+
+.album-block {
+  display: block;
+  text-decoration: none !important;
+  color: #333333;
+  height: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.album-block:hover {
+  color: #333333;
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+
+.album-info {
+  padding: 24px 20px; 
+  text-align: center;
+}
+
+.bg-album-1 { background-color: #eef2f6; } 
+.bg-album-2 { background-color: #f5f5f5; }
+.bg-album-3 { background-color: #eeebfa; }
+.bg-cover   { background-color: #f3f3f5; }
+
+.song-row {
+  background-color: #e9eef3;
+  padding: 36px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  transition: background-color 0.25s ease;
+}
+
+.song-row:hover {
+  background-color: #f4f7fa;
+}
+
+.song-row a,
+.listen-link {
+  color: #33405e;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border-bottom: 1px solid #999999;
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.song-row a:hover,
+.listen-link:hover {
+  color: #20293d;
+  text-decoration: none;
+  border-bottom-color: #20293d;
+}
+
+.hero-section h1 {
+  font-family: monospace; 
+  line-height: 1.5;               
+  margin-bottom: 12px !important; 
+}
